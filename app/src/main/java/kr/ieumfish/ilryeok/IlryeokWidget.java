@@ -110,7 +110,7 @@ public class IlryeokWidget extends AppWidgetProvider {
 
         RemoteViews v = new RemoteViews(c.getPackageName(), layoutId);
         String ym = Days.YEAR + " · " + (day.get(Calendar.MONTH) + 1) + "월";
-        v.setTextViewText(R.id.ym, off == 0 ? ym : ym + " · 눌러서 오늘로");
+        v.setTextViewText(R.id.ym, ym);
         v.setTextViewText(R.id.day, String.valueOf(day.get(Calendar.DAY_OF_MONTH)));
         v.setTextViewText(R.id.dow, Days.DOW[dow] + (hol.isEmpty() ? "" : " · " + hol));
         v.setTextColor(R.id.day, red ? RED : INK);
