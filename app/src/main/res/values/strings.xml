@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">괜찮아 일력</string>
-    <string name="widget_name">괜찮아 일력 2027</string>
-    <string name="widget_desc">날마다 이음수산 캐릭터가 괜찮다고 말해 줘요</string>
+    <string name="widget_name">괜찮아 일력 (가로)</string>
+    <string name="widget_desc">날짜와 캐릭터 한 마디를 가로로 보여 줘요</string>
+    <string name="widget_card_name">괜찮아 일력 (한 장)</string>
+    <string name="widget_card_desc">일력 한 장처럼 큰 날짜와 캐릭터 한 마디</string>
 </resources>

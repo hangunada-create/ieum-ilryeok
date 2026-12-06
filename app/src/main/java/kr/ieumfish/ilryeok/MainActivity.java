@@ -39,7 +39,7 @@ public class MainActivity extends Activity {
         col.addView(sub);
 
         // 오늘 장 미리보기 (위젯과 같은 모양)
-        RemoteViews rv = IlryeokWidget.build(this);
+        RemoteViews rv = IlryeokWidget.build(this, R.layout.widget);
         View preview = rv.apply(this, col);
         preview.setOnClickListener(null);
         FrameLayout frame = new FrameLayout(this);
@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
         col.addView(frame);
 
         Button add = new Button(this);
-        add.setText("홈 화면에 위젯 놓기");
+        add.setText("가로형 위젯 놓기");
         add.setTextSize(17);
         add.setAllCaps(false);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
@@ -56,11 +56,20 @@ public class MainActivity extends Activity {
         lp.topMargin = dp(20);
         col.addView(add, lp);
 
+        Button addCard = new Button(this);
+        addCard.setText("일력 한 장 위젯 놓기");
+        addCard.setTextSize(17);
+        addCard.setAllCaps(false);
+        LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(56));
+        lp2.topMargin = dp(10);
+        col.addView(addCard, lp2);
+
         TextView help = text(
                 "단추가 안 되면 이렇게 놓아 주세요.\n\n"
                         + "1. 홈 화면 빈 곳을 길게 눌러요.\n"
                         + "2. '위젯'을 눌러요.\n"
-                        + "3. '괜찮아 일력'을 찾아 길게 눌러 홈 화면에 놓아요.\n\n"
+                        + "3. '괜찮아 일력'을 찾아 가로형이나 한 장을 길게 눌러 홈 화면에 놓아요.\n\n"
                         + "날이 바뀌면 그날 장으로 넘어가요. 2027년 전에는 1월 1일 장이 보여요.\n"
                         + "인터넷 없이도 돌아가요.\n\n"
                         + "make life yummy · ieumfish.co.kr", 15, false);
@@ -68,19 +77,22 @@ public class MainActivity extends Activity {
         help.setLineSpacing(0, 1.3f);
         col.addView(help);
 
-        add.setOnClickListener(x -> {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                AppWidgetManager mgr = getSystemService(AppWidgetManager.class);
-                if (mgr != null && mgr.isRequestPinAppWidgetSupported()) {
-                    mgr.requestPinAppWidget(new ComponentName(this, IlryeokWidget.class), null, null);
-                    return;
-                }
-            }
-            help.setTextColor(Color.parseColor("#D9443A"));
-        });
+        add.setOnClickListener(x -> pin(IlryeokWidget.class, help));
+        addCard.setOnClickListener(x -> pin(IlryeokCardWidget.class, help));
 
         setContentView(scroll);
         IlryeokWidget.updateAll(this);
+    }
+
+    private void pin(Class<?> cls, TextView help) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            AppWidgetManager mgr = getSystemService(AppWidgetManager.class);
+            if (mgr != null && mgr.isRequestPinAppWidgetSupported()) {
+                mgr.requestPinAppWidget(new ComponentName(this, cls), null, null);
+                return;
+            }
+        }
+        help.setTextColor(Color.parseColor("#D9443A"));
     }
 
     private TextView text(String s, int sp, boolean bold) {
