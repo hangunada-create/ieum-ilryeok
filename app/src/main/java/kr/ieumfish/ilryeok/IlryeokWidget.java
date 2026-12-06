@@ -67,10 +67,6 @@ public class IlryeokWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.line, line);
         v.setTextViewText(R.id.who, "— " + who);
 
-        Intent open = new Intent(c, MainActivity.class);
-        PendingIntent pi = PendingIntent.getActivity(c, 0, open,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        v.setOnClickPendingIntent(R.id.root, pi);
         return v;
     }
 
