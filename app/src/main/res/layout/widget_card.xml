@@ -22,6 +22,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:maxLines="1"
             android:text="2027 · 1월"
             android:textColor="#FF1D3C50"
             android:textSize="12sp"
@@ -39,36 +40,64 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center">
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
 
         <TextView
-            android:id="@+id/day"
-            android:layout_width="wrap_content"
+            android:id="@+id/prev"
+            android:layout_width="34dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="‹"
+            android:textColor="#FF4C6B80"
+            android:textSize="32sp"
+            android:contentDescription="어제 장" />
+
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:includeFontPadding="false"
-            android:text="1"
-            android:textColor="#FF222222"
-            android:textSize="72sp"
-            android:textStyle="bold" />
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/day"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:text="1"
+                android:textColor="#FF222222"
+                android:textSize="72sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/dow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="금요일"
+                android:textColor="#FF222222"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/moon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="보름달"
+                android:textColor="#FF5F6B73"
+                android:textSize="11sp" />
+        </LinearLayout>
 
         <TextView
-            android:id="@+id/dow"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="금요일"
-            android:textColor="#FF222222"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/moon"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="보름달"
-            android:textColor="#FF5F6B73"
-            android:textSize="11sp" />
+            android:id="@+id/next"
+            android:layout_width="34dp"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="›"
+            android:textColor="#FF4C6B80"
+            android:textSize="32sp"
+            android:contentDescription="다음 장" />
     </LinearLayout>
 
     <LinearLayout

@@ -39,7 +39,7 @@ public class MainActivity extends Activity {
         col.addView(sub);
 
         // 오늘 장 미리보기 (위젯과 같은 모양)
-        RemoteViews rv = IlryeokWidget.build(this, R.layout.widget);
+        RemoteViews rv = IlryeokWidget.build(this, IlryeokWidget.class, R.layout.widget, -1);
         View preview = rv.apply(this, col);
         preview.setOnClickListener(null);
         FrameLayout frame = new FrameLayout(this);
