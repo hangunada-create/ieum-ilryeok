@@ -1,0 +1,41 @@
+name: 앱 파일 만들기
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: APK 만들기
+        run: gradle :app:assembleDebug --no-daemon --stacktrace
+
+      - name: 이름 정리
+        run: cp app/build/outputs/apk/debug/app-debug.apk ieum-ilryeok.apk
+
+      - name: 내려받기 링크에 올리기
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: 괜찮아 일력 2027 (안드로이드)
+          body: |
+            ieum-ilryeok.apk 를 내려받아 설치하세요.
+            설치 후 앱을 열고 '홈 화면에 위젯 놓기'를 누르면 끝이에요.
+          files: ieum-ilryeok.apk
+          make_latest: true
