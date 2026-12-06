@@ -80,6 +80,18 @@ public class MainActivity extends Activity {
         add.setOnClickListener(x -> pin(IlryeokWidget.class, help));
         addCard.setOnClickListener(x -> pin(IlryeokCardWidget.class, help));
 
+        // 화면 맨 위(상태 표시줄)와 맨 아래(내비게이션 막대)에 가리지 않게 여백 주기
+        final int padTop = dp(28);
+        scroll.setOnApplyWindowInsetsListener((v, ins) -> {
+            col.setPadding(pad, ins.getSystemWindowInsetTop() + padTop, pad,
+                    ins.getSystemWindowInsetBottom() + pad);
+            return ins;
+        });
+        scroll.setClipToPadding(false);
+        // 밝은 배경 위에서 상태 표시줄 글자를 어둡게
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+        getWindow().setStatusBarColor(Color.parseColor("#EAF3F8"));
+
         setContentView(scroll);
         IlryeokWidget.updateAll(this);
     }
